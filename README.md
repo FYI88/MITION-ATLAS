@@ -20,7 +20,7 @@ Open [the gallery](http://localhost:3000). Use the search field to find a term, 
 
 The **Anatomy of a knot** story follows the hero sculpture through a macro close-up, a pullback and an exploded assembly. Jump between chapters, scrub the timeline, change the finish or select an arc in the Assembly chapter.
 
-**Spatial studies** contains three scroll-driven Canvas scenes with keyboard scrubbing. Lightwell projects a camera journey through concrete frames with depth fog. Afterimage turns an orbital point field into typography. Threshold opens a portal onto a second scene with its own parallax.
+**Spatial studies** contains three scroll-driven WebGL scenes with touch and keyboard scrubbing. Lightwell ray marches concrete frames with directional lighting, contact shading and distance fog. Afterimage morphs a point cloud with a vertex shader and shades each point as a lit sphere. Threshold intersects a portal plane and renders a landscape from a separate camera. Scroll-driven camera easing settles when scrolling ends. The scrubber seeks directly, and reduced-motion mode keeps camera movement under manual control. A Canvas renderer covers devices without WebGL.
 
 The **Material studies** panel runs three original WebGL fragment shaders. Switch between iridescence, contours and caustics, then drag the scrubber or adjust it with the arrow keys. The gallery pauses automatic motion for visitors who prefer reduced motion. The material studies use Canvas previews when WebGL is unavailable.
 

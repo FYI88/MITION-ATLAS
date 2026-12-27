@@ -273,6 +273,11 @@ function drawThreshold(g, w, h, p) {
 }
 
 function drawSpatial(canvas, study, progress) {
+  if (drawSpatialWebGL(canvas, study, progress)) {
+    canvas.dataset.renderer = "webgl";
+    return;
+  }
+  canvas.dataset.renderer = "canvas";
   const w = canvas.clientWidth,
     h = canvas.clientHeight;
   if (!w || !h) return;
@@ -309,15 +314,42 @@ const spatialReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let spatialSelection = 0;
 let spatialValue = 0;
 let spatialFramePending = false;
+let renderedProgress = 0;
+let cameraFrame = 0;
+let cameraTime = 0;
 
-function paintSpatial(progress) {
+function renderSpatialCamera(time) {
+  cameraFrame = 0;
+  const elapsed = cameraTime ? Math.min(time - cameraTime, 65) : 16;
+  cameraTime = time;
+  renderedProgress +=
+    (spatialValue - renderedProgress) * (1 - Math.exp(-elapsed / 68));
+  const settled = Math.abs(renderedProgress - spatialValue) < 0.0015;
+  if (settled) renderedProgress = spatialValue;
+  drawSpatial(spatialCanvas, spatialSelection, renderedProgress);
+  if (!settled && !spatialSection.hidden) {
+    cameraFrame = requestAnimationFrame(renderSpatialCamera);
+  } else {
+    cameraTime = 0;
+  }
+}
+
+function paintSpatial(progress, smooth = false) {
   spatialValue = clamp(progress);
   spatialProgress.value = Math.round(spatialValue * 1000);
   spatialStage.style.setProperty(
     "--spatial-progress",
     100 * spatialValue + "%",
   );
-  drawSpatial(spatialCanvas, spatialSelection, spatialValue);
+  if (smooth && !spatialReducedMotion.matches) {
+    if (!cameraFrame) cameraFrame = requestAnimationFrame(renderSpatialCamera);
+    return;
+  }
+  cancelAnimationFrame(cameraFrame);
+  cameraFrame = 0;
+  cameraTime = 0;
+  renderedProgress = spatialValue;
+  drawSpatial(spatialCanvas, spatialSelection, renderedProgress);
 }
 
 function selectSpatial(study) {
@@ -373,7 +405,7 @@ function updateSpatialScroll() {
     const progress = clamp(
       (offset - spatialTrack.getBoundingClientRect().top) / distance,
     );
-    if (abs(progress - spatialValue) > 0.0005) paintSpatial(progress);
+    if (abs(progress - spatialValue) > 0.0005) paintSpatial(progress, true);
   });
 }
 
@@ -387,5 +419,8 @@ window.addEventListener("scroll", updateSpatialScroll, { passive: true });
 new ResizeObserver(() => {
   if (!spatialSection.hidden) paintSpatial(spatialValue);
 }).observe(spatialCanvas);
-spatialReducedMotion.addEventListener("change", updateSpatialScroll);
+spatialReducedMotion.addEventListener("change", () => {
+  paintSpatial(spatialValue);
+  updateSpatialScroll();
+});
 selectSpatial(0);

@@ -129,12 +129,12 @@ const chapters = {
     "Chapter navigation|Named controls jump to meaningful stops along a longer animated sequence.|Add Surface, Form and Assembly controls. Sync the active chapter with a keyboard-accessible scrubber.|Scroll offsets and range input",
   ],
   "Spatial studies": [
-    "Dolly shot|The camera travels through space, changing the perspective and relative size of objects at different depths.|Move straight through a set of concrete frames as the reader scrolls. Let the nearest frame pass beyond the screen.|Perspective projection and camera position",
-    "Depth fog|Distant objects blend toward the background color to make depth easier to read.|Fade each successive frame toward blue-gray haze while the nearest surfaces keep their contrast.|Distance-based blending",
-    "Point cloud morph|Individual points move between two sets of positions while remaining discrete.|Gather an orbiting particle field into a readable word. Give the particles enough time to settle before turning the word.|Interpolated point positions",
-    "Particle typography|A collection of individual marks forms letters rather than filling each glyph as a solid shape.|Build a title from a thin field of luminous squares. Keep the title readable at rest and expose the phrase as text.|Canvas text sampling",
-    "Portal transition|A bounded opening reveals a second scene and expands to occupy the frame.|Frame a distant landscape inside a luminous aperture. Widen the aperture as the visitor approaches it.|Clipping path and scale",
-    "Independent scene camera|Two views in a composite frame use different camera motion and framing.|Move the portal frame toward the viewer while the landscape inside shifts sideways at a separate rate.|Layer-specific projection and parallax",
+    "Dolly shot|The camera travels through space, changing the perspective and relative size of objects at different depths.|Move straight through a set of concrete frames as the reader scrolls. Let the nearest frame pass beyond the screen.|WebGL camera rays and scroll damping",
+    "Depth fog|Distant objects blend toward the background color to make depth easier to read.|Fade each successive frame toward blue-gray haze while the nearest surfaces keep their contrast.|Exponential distance fog",
+    "Point cloud morph|Individual points move between two sets of positions while remaining discrete.|Gather an orbiting particle field into a readable word. Give the particles enough time to settle before turning the word.|Vertex-shader interpolation",
+    "Particle typography|A collection of individual marks forms letters rather than filling each glyph as a solid shape.|Build a title from a field of lit point sprites. Keep the title readable at rest and expose the phrase as text.|Glyph mask and WebGL point sprites",
+    "Portal transition|A bounded opening reveals a second scene and expands to occupy the frame.|Frame a distant landscape inside a luminous aperture. Widen the aperture as the visitor approaches it.|Ray-plane intersection and emissive rim",
+    "Independent scene camera|Two views in a composite frame use different camera motion and framing.|Move the portal frame toward the viewer while the landscape inside shifts sideways at a separate rate.|Independent view transforms",
   ],
 };
 const terms = Object.entries(chapters).flatMap(([category, rows], c) =>

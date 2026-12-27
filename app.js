@@ -313,7 +313,11 @@ function show({ id, name, category, meaning, brief, tech }) {
     meaning +
     "</p><small>Try " +
     tech +
-    (id >= 78 && id <= 80 ? " · Live shader" : " · Canvas study") +
+    (id >= 96
+      ? " · WebGL study"
+      : id >= 78 && id <= 80
+        ? " · Live shader"
+        : " · Canvas study") +
     "</small><blockquote>" +
     brief +
     '</blockquote><div class="actions"><button id="copy">' +
