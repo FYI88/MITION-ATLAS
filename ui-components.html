@@ -48,6 +48,10 @@
     .feedback { margin-top: .5rem; color: #514839; font-size: .8rem; min-height: 1.25em; }
     footer { border-top: 1px solid #dfd9d0; margin-top: 36px; padding: 23px 0 40px; color: #514839; line-height: 1.5; font-size: .9rem; }
     :focus-visible { outline: 2px solid #a5401c; outline-offset: 3px; }
+    @media (pointer: coarse) {
+      .tools button, .commands button, .search input { min-height: 44px; }
+      .search input { font-size: 16px; }
+    }
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 30px); }
       .intro { grid-template-columns: 1fr; gap: 13px; padding: 33px 0 20px; }
