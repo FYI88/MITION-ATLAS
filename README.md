@@ -1,5 +1,11 @@
 # Motion Atlas
 
+[![Vercel ready](https://img.shields.io/badge/Vercel-ready-000000?logo=vercel&logoColor=white)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FFYI88%2FMITION-ATLAS)
+![Static site](https://img.shields.io/badge/site-static-2ea44f)
+![No build step](https://img.shields.io/badge/build-none-2ea44f)
+[![GitHub stars](https://img.shields.io/github/stars/FYI88/MITION-ATLAS)](https://github.com/FYI88/MITION-ATLAS/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/FYI88/MITION-ATLAS)](https://github.com/FYI88/MITION-ATLAS/commits/main)
+
 Motion Atlas is a visual glossary of 96 creative web development terms. Each entry pairs an interactive study with a definition, an implementation reference and a brief you can copy into a design or development project.
 
 ## Run the gallery
@@ -15,6 +21,18 @@ Open [the gallery](http://localhost:3000). Use the search field to find a term, 
 The **Anatomy of a knot** story follows the hero sculpture through a macro close-up, a pullback and an exploded assembly. Jump between chapters, scrub the timeline, change the finish or select an arc in the Assembly chapter.
 
 The **Material studies** panel runs three original WebGL fragment shaders. Switch between iridescence, contours and caustics, then drag the scrubber or adjust it with the arrow keys. The gallery pauses automatic motion for visitors who prefer reduced motion. The material studies use Canvas previews when WebGL is unavailable.
+
+## Deploy on Vercel
+
+Import the repository into Vercel with the **Other** framework preset, no build command and `.` as the output directory, or deploy from the CLI:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FFYI88%2FMITION-ATLAS)
+
+```sh
+vercel --prod
+```
+
+[`vercel.json`](vercel.json) enables clean URLs, sets basic security headers and caches the Inter font immutably.
 
 ## Field guide
 
