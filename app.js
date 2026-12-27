@@ -64,6 +64,7 @@ const groups = {
   Interaction: [12, 13, 14, 15, 16, 17, 40, 41, 60, 61, 62, 68],
   Transitions: [18, 19, 20, 21, 22, 23, 39, 71],
   Layout: [24, 25, 26, 27, 49, 51, 52, 56, 57, 59],
+  "Spatial studies": [96, 97, 98, 99, 100, 101],
   "Sculpture story": [90, 91, 92, 93, 94, 95],
   "Studio techniques": [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89],
   Motion: [30, 31, 32, 33, 34, 35, 58, 64, 65, 66, 67, 69, 70],
@@ -117,6 +118,7 @@ function draw(c) {
   const x = c.x ?? p,
     y = c.y ?? 0.5;
   if (id >= 78 && id <= 80) material(c, id - 78, p, x, y);
+  else if (id >= 96) spatialPreview(c, id, p);
   else if (id >= 90) sculpturePreview(c, id, p);
   else art(c, id, p, x, y, c.x != null);
 }
@@ -485,6 +487,7 @@ $$("nav button").forEach(
       hero.hidden = page !== "Gallery";
       $("#studio").hidden = hero.hidden;
       $("#sculpture").hidden = hero.hidden;
+      $("#spatial").hidden = hero.hidden;
       hero.style.display = hero.hidden ? "none" : "";
       $("#heading").hidden = !hero.hidden;
       $("#heading").textContent =
