@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>
+    Motion Atlas — An interactive glossary of creative web development
+  </title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 40 40" aria-hidden="true" id="sun"></svg>Motion
+      Atlas</a
+    >
+    <nav>
+      <button data-page="Gallery" class="active">Gallery</button
+      ><button data-page="Index">Index</button
+      ><button data-page="Saved">
+        <i data-icon="save"></i> Saved <span id="count"></span>
+      </button>
+    </nav>
+    <a class="guide" href="motion-atlas.pdf" download
+      ><i data-icon="download"></i> <span>Download </span>PDF</a
+    >
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <p class="mono"><b></b> Interactive glossary</p>
+        <h1>Web design<br />in motion<span>.</span></h1>
+        <p class="desc">
+          Explore 90 creative development terms through live demos,
+          plain-English definitions, and copyable prompts.
+        </p>
+        <div class="hero-actions">
+          <a href="#gallery" class="cta"
+            >Explore gallery <i data-icon="down"></i></a
+          ><a href="#studio">Material studies <i data-icon="arrow"></i></a>
+        </div>
+      </div>
+      <div class="model">
+        <canvas
+          id="knot"
+          tabindex="0"
+          aria-label="Rotating ribbed knot. Drag or use the arrow keys to turn."
+        ></canvas>
+        <div class="hint"><i data-icon="drag"></i> Drag to rotate</div>
+        <button class="circle" id="pause" aria-label="Pause motion"></button>
+      </div>
+    </section>
+    <section class="studio" id="studio" aria-labelledby="studio-heading">
+      <div class="studio-image">
+        <canvas id="material-stage" aria-hidden="true"></canvas>
+        <label class="studio-scrub">
+          <span>Scrub</span>
+          <input
+            type="range"
+            id="material-progress"
+            min="0"
+            max="100"
+            value="38"
+          />
+        </label>
+      </div>
+      <div class="studio-info">
+        <h2 id="studio-heading">Material <br />studies<span>.</span></h2>
+        <div class="studio-choices" role="group" aria-label="Choose a material">
+          <button type="button" data-material="0" aria-pressed="true">
+            Iridescence
+          </button>
+          <button type="button" data-material="1" aria-pressed="false">
+            Contours
+          </button>
+          <button type="button" data-material="2" aria-pressed="false">
+            Caustics
+          </button>
+        </div>
+        <p id="material-caption" aria-live="polite"></p>
+        <div class="studio-actions">
+          <button
+            id="material-motion"
+            class="circle"
+            aria-label="Pause study"
+          ></button>
+          <button type="button" id="material-term">
+            See the technique <i data-icon="arrow"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="gallery">
+      <h2 id="heading" hidden></h2>
+      <div class="toolbar">
+        <div id="filters"></div>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            id="query"
+            type="search"
+            placeholder="Search terms"
+            aria-label="Search terms"
+          /><kbd>/</kbd></label
+        >
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <footer>
+    <strong>Motion Atlas</strong
+    ><a href="motion-atlas.tex" download>LaTeX source ↓</a
+    ><button id="projects">Project prompts ↗</button
+    ><button id="references">Reading list ↗</button
+    ><a href="#">Back to top ↑</a>
+  </footer>
+  <dialog>
+    <button class="circle close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </dialog>
+  <script src="terms.js"></script>
+  <script src="art.js"></script>
+  <script src="materials.js"></script>
+  <script src="app.js"></script>
+</html>
