@@ -28,13 +28,13 @@
         <p class="mono"><b></b> Interactive glossary</p>
         <h1>Web design<br />in motion<span>.</span></h1>
         <p class="desc">
-          Explore 90 creative development terms through live demos,
+          Explore 96 creative development terms through live demos,
           plain-English definitions, and copyable prompts.
         </p>
         <div class="hero-actions">
           <a href="#gallery" class="cta"
             >Explore gallery <i data-icon="down"></i></a
-          ><a href="#studio">Material studies <i data-icon="arrow"></i></a>
+          ><a href="#sculpture">Sculpture story <i data-icon="arrow"></i></a>
         </div>
       </div>
       <div class="model">
@@ -45,6 +45,77 @@
         ></canvas>
         <div class="hint"><i data-icon="drag"></i> Drag to rotate</div>
         <button class="circle" id="pause" aria-label="Pause motion"></button>
+      </div>
+    </section>
+    <section class="sculpture" id="sculpture" aria-labelledby="sculpture-title">
+      <div class="sculpture-heading">
+        <h2 id="sculpture-title">Anatomy of a knot<span>.</span></h2>
+        <p>
+          Scroll from the machined edge to the assembled form, then separate its
+          three sections.
+        </p>
+      </div>
+      <div class="sculpture-track">
+        <div class="sculpture-stage">
+          <canvas id="sculpture-model" aria-hidden="true"></canvas>
+          <div class="sculpture-copy">
+            <p class="mono" id="sculpture-label">Surface</p>
+            <h3 id="sculpture-chapter">Light finds the edge.</h3>
+            <p id="sculpture-description">
+              A tight crop reveals how each rib catches the light.
+            </p>
+          </div>
+          <div
+            class="sculpture-parts"
+            hidden
+            role="group"
+            aria-label="Highlight an assembly segment"
+          >
+            <button type="button" data-part="0" aria-pressed="false">
+              Upper arc
+            </button>
+            <button type="button" data-part="1" aria-pressed="false">
+              Return loop
+            </button>
+            <button type="button" data-part="2" aria-pressed="false">
+              Crossing
+            </button>
+          </div>
+          <div class="sculpture-controls">
+            <div
+              class="sculpture-chapters"
+              role="group"
+              aria-label="Sculpture chapters"
+            >
+              <button type="button" data-chapter="0" aria-pressed="true">
+                Surface
+              </button>
+              <button type="button" data-chapter="1" aria-pressed="false">
+                Form
+              </button>
+              <button type="button" data-chapter="2" aria-pressed="false">
+                Assembly
+              </button>
+            </div>
+            <label class="sculpture-range"
+              >Scrub
+              <input
+                id="sculpture-progress"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+            /></label>
+            <label class="sculpture-finish"
+              >Finish
+              <select id="sculpture-finish">
+                <option value="copper">Copper</option>
+                <option value="silver">Silver</option>
+                <option value="cobalt">Cobalt</option>
+              </select>
+            </label>
+          </div>
+        </div>
       </div>
     </section>
     <section class="studio" id="studio" aria-labelledby="studio-heading">
@@ -119,4 +190,5 @@
   <script src="art.js"></script>
   <script src="materials.js"></script>
   <script src="app.js"></script>
+  <script src="sculpture.js"></script>
 </html>

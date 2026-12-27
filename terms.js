@@ -120,6 +120,14 @@ const chapters = {
     "3D carousel|Panels sit around a virtual axis and come forward as it turns.|Rotate five posters around a ring. Bring the selected poster forward and add previous and next controls.|Perspective + depth sorting",
     "Glass shatter transition|A pane breaks into fragments to reveal a new frame underneath.|Fracture the outgoing poster, then drift the glass shards aside to expose the next one. Offer a fade for reduced motion.|Triangle mesh + stagger",
   ],
+  "Sculpture story": [
+    "Macro framing|An extreme close-up uses a small feature as the subject of the frame.|Open on one rib of the sculpture so the visitor can see the bevel and the highlight before seeing the whole form.|Camera crop and focal point",
+    "Camera pullback|Moving the viewpoint away reveals the subject and its surroundings.|Start close to the copper edge, then pull back across one scroll chapter until the entire object fits.|Camera position or projected scale",
+    "Part isolation|One component stays prominent while the surrounding pieces recede.|Let the viewer select an arc and dim the other two so their relationship remains visible.|Selection state and opacity",
+    "Material variant|The same model is shown in multiple finishes under comparable lighting.|Switch between copper, silver and cobalt while preserving the current angle and assembly state.|Material palette or shader uniforms",
+    "Assembly separation|Components move outward from their original positions to expose how they connect.|Translate each arc away from its neighbors while keeping its orientation. Reverse the sequence on upward scroll.|Segment transforms",
+    "Chapter navigation|Named controls jump to meaningful stops along a longer animated sequence.|Add Surface, Form and Assembly controls. Sync the active chapter with a keyboard-accessible scrubber.|Scroll offsets and range input",
+  ],
 };
 const terms = Object.entries(chapters).flatMap(([category, rows], c) =>
   rows.map((row, i) => {

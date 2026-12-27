@@ -1,7 +1,42 @@
 const { sin, cos, PI, abs, sqrt, floor, min, max, pow, exp, hypot } = Math,
   tau = 2 * PI;
 const clamp = (x, a = 0, b = 1) => max(a, min(b, x));
-function knot(canvas, angle, tilt) {
+const knotFinishes = {
+  copper: [
+    "#631300",
+    "#b32200",
+    "#ff4003",
+    "#ff955b",
+    "#420900",
+    "#6b0e00",
+    "#b31b00aa",
+    "#ff4a0900",
+    "#ff6226",
+  ],
+  silver: [
+    "#252529",
+    "#605e66",
+    "#c3c3cf",
+    "#fff9ef",
+    "#16151a",
+    "#302d39",
+    "#77737eaa",
+    "#c4bfbd00",
+    "#fff5de",
+  ],
+  cobalt: [
+    "#12174b",
+    "#2436a8",
+    "#5988ff",
+    "#becdff",
+    "#080932",
+    "#17245e",
+    "#253ad6aa",
+    "#315cff00",
+    "#91aeff",
+  ],
+};
+function knot(canvas, angle, tilt, options = {}) {
   const w = canvas.clientWidth,
     h = canvas.clientHeight,
     d = min(2, devicePixelRatio);
@@ -36,13 +71,29 @@ function knot(canvas, angle, tilt) {
       [u, v, f] = point(t + 0.001);
     let r = Math.atan2(v - y, u - x),
       k = (f - z) / hypot(u - x, v - y, f - z);
-    parts.push({ x, y, z, r, k });
+    const segment = floor((i * 3) / N);
+    const travel = options.spread ?? 0;
+    const direction = [
+      [-2.5, -1.1],
+      [0.2, 2.4],
+      [2.8, -0.75],
+    ][segment];
+    parts.push({
+      x: x + direction[0] * travel,
+      y: y + direction[1] * travel,
+      z,
+      r,
+      k,
+      segment,
+    });
   }
-  const s = min(w / 8.15, h / 8.65);
-  g.translate(w * 0.5, h * 0.49);
+  const s = min(w / 8.15, h / 8.65) * (options.zoom ?? 1);
+  g.translate(w * (options.centerX ?? 0.5), h * (options.centerY ?? 0.49));
   g.scale(s, s);
-  for (const { x, y, z, r, k } of parts.sort((a, b) => a.z - b.z)) {
+  for (const { x, y, r, k, segment } of parts.sort((a, b) => a.z - b.z)) {
     g.save();
+    g.globalAlpha = options.part != null && options.part !== segment ? 0.2 : 1;
+    const color = knotFinishes[options.finish ?? "copper"];
     g.translate(x, y);
     g.rotate(r);
     let rad = 0.855,
@@ -54,20 +105,20 @@ function knot(canvas, angle, tilt) {
       0.6 * cos(r),
       -sin(r),
     );
-    grad.addColorStop(0, "#631300");
-    grad.addColorStop(0.28, "#b32200");
-    grad.addColorStop(0.67, "#ff4003");
-    grad.addColorStop(1, "#ff955b");
+    grad.addColorStop(0, color[0]);
+    grad.addColorStop(0.28, color[1]);
+    grad.addColorStop(0.67, color[2]);
+    grad.addColorStop(1, color[3]);
     g.beginPath();
     g.arc(0, 0, 1, 0, tau);
     g.fillStyle = grad;
     g.fill();
     const shade = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-    shade.addColorStop(0, "#420900");
-    shade.addColorStop(0.69, "#6b0e00");
-    shade.addColorStop(0.91, "#b31b00aa");
-    shade.addColorStop(0.98, "#ff4a0900");
-    shade.addColorStop(1, "#ff6226");
+    shade.addColorStop(0, color[4]);
+    shade.addColorStop(0.69, color[5]);
+    shade.addColorStop(0.91, color[6]);
+    shade.addColorStop(0.98, color[7]);
+    shade.addColorStop(1, color[8]);
     g.fillStyle = shade;
     g.fill();
     g.restore();

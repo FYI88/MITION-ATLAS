@@ -1,6 +1,6 @@
 # Motion Atlas
 
-Motion Atlas is a visual glossary of 90 creative web development terms. Each entry pairs an interactive study with a definition, an implementation reference and a brief you can copy into a design or development project.
+Motion Atlas is a visual glossary of 96 creative web development terms. Each entry pairs an interactive study with a definition, an implementation reference and a brief you can copy into a design or development project.
 
 ## Run the gallery
 
@@ -12,6 +12,8 @@ python -m http.server 3000
 
 Open [the gallery](http://localhost:3000). Use the search field to find a term, or open **Index** to browse alphabetically. Bookmarks are stored locally in your browser.
 
+The **Anatomy of a knot** story follows the hero sculpture through a macro close-up, a pullback and an exploded assembly. Jump between chapters, scrub the timeline, change the finish or select an arc in the Assembly chapter.
+
 The **Material studies** panel runs three original WebGL fragment shaders. Switch between iridescence, contours and caustics, then drag the scrubber or adjust it with the arrow keys. The gallery pauses automatic motion for visitors who prefer reduced motion. The material studies use Canvas previews when WebGL is unavailable.
 
 ## Field guide
@@ -19,6 +21,8 @@ The **Material studies** panel runs three original WebGL fragment shaders. Switc
 The [PDF](motion-atlas.pdf) includes the full repertoire, briefs for WaveG, Vault and Stride, and a studio reading list. Rebuild it from [the LaTeX source](motion-atlas.tex) with pdfLaTeX and TikZ.
 
 ## Research references
+
+The sculpture story uses a close crop, a pullback and a separated assembly as distinct views of one object. Apple’s [product close-up](https://mobbin.com/sites/sections/59514a44-5eff-4d00-bef5-4ebc45f88af0) and [isolated three-quarter view](https://mobbin.com/sites/sections/80cb9fed-b65f-489a-9dba-553e002b3623) informed the framing. The community Awwwards MCP surfaced [Autopilot](https://www.awwwards.com/sites/autopilot), whose award entry lists a scroll sequence, 360° visuals and WebGL.
 
 | What to study | Reference |
 | --- | --- |

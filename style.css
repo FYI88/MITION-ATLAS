@@ -842,3 +842,209 @@ blockquote {
   border-radius: inherit;
   background: #fffbee;
 }
+
+.sculpture[hidden],
+.sculpture-parts[hidden] {
+  display: none;
+}
+.sculpture {
+  margin: 0 0 44px;
+}
+.sculpture-heading {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding: 42px 0 24px;
+}
+.sculpture-heading h2 {
+  margin: 0;
+  font-size: clamp(40px, 5.6vw, 94px);
+  line-height: 0.98;
+}
+.sculpture-heading h2 span {
+  color: #c44822;
+}
+.sculpture-heading p {
+  max-width: 30ch;
+  margin: 0;
+  color: #55524c;
+  line-height: 1.5;
+}
+.sculpture-track {
+  height: 275svh;
+}
+.sculpture-stage {
+  position: sticky;
+  top: 3svh;
+  height: min(88svh, 860px);
+  min-height: 460px;
+  isolation: isolate;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff6ec;
+  background: radial-gradient(
+    ellipse at 66% 45%,
+    #37251f 0%,
+    #1c1715 42%,
+    #100f0f 76%
+  );
+}
+#sculpture-model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.sculpture-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #100e0ee8, transparent 53%),
+    linear-gradient(0deg, #100e0ee8, transparent 24%);
+}
+.sculpture-stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--sculpture-progress, 0%);
+  background: #ff996d;
+}
+.sculpture-copy {
+  position: absolute;
+  top: 11%;
+  left: 5%;
+  width: min(37%, 38ch);
+}
+.sculpture-copy .mono {
+  color: #ffb18e;
+}
+.sculpture-copy h3 {
+  font-size: clamp(38px, 5.5vw, 85px);
+  line-height: 0.99;
+  letter-spacing: -0.07em;
+  margin: 17px 0;
+  font-weight: 550;
+}
+.sculpture-copy p:last-child {
+  color: #e1ccc2;
+  line-height: 1.45;
+  max-width: 28ch;
+}
+.sculpture-controls,
+.sculpture-parts,
+.sculpture-chapters,
+.sculpture-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sculpture-parts {
+  position: absolute;
+  bottom: 104px;
+  right: 5%;
+  flex-wrap: wrap;
+}
+.sculpture-controls {
+  position: absolute;
+  right: 5%;
+  bottom: 24px;
+  left: 5%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sculpture-controls button,
+.sculpture-parts button,
+.sculpture-controls label {
+  background: #191413e8;
+  border: 1px solid #7b665d;
+  border-radius: 40px;
+  padding: 9px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sculpture-controls button[aria-pressed="true"],
+.sculpture-parts button[aria-pressed="true"] {
+  background: #ffd2b8;
+  color: #271510;
+  border-color: #ffd2b8;
+}
+.sculpture-controls label select {
+  color-scheme: dark;
+  background: #191413;
+  color: #fff6ec;
+}
+.sculpture-range {
+  flex: 1;
+  max-width: 260px;
+}
+.sculpture-range input {
+  accent-color: #ff996d;
+}
+@media (max-width: 720px) {
+  .sculpture-heading {
+    display: block;
+  }
+  .sculpture-heading p {
+    margin-top: 12px;
+  }
+  .sculpture-stage {
+    top: 2svh;
+    height: 90svh;
+    min-height: 465px;
+  }
+  #sculpture-model {
+    top: 13%;
+    height: 72%;
+  }
+  .sculpture-stage::before {
+    background: linear-gradient(
+      #100e0ee8,
+      transparent 42%,
+      transparent 69%,
+      #100e0ee8 92%
+    );
+  }
+  .sculpture-copy {
+    top: 6%;
+    width: 90%;
+  }
+  .sculpture-copy h3 {
+    margin: 10px 0;
+    font-size: clamp(33px, 8.5vw, 50px);
+  }
+  .sculpture-copy p:last-child {
+    font-size: 13px;
+  }
+  .sculpture-controls {
+    bottom: 16px;
+  }
+  .sculpture-parts {
+    bottom: 116px;
+    left: 5%;
+  }
+  .sculpture-controls button,
+  .sculpture-parts button,
+  .sculpture-controls label {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .sculpture-chapters {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-track {
+    height: auto;
+  }
+  .sculpture-stage {
+    position: relative;
+    top: auto;
+  }
+}
