@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Components · Motion Atlas</title>
+  <meta name="description" content="Explore interface patterns through live demos, searchable terminology, and copyable code.">
+  <link rel="icon" href="atlas-mark.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: light; color: #181713; background: #fcfaf6; font: 16px Inter, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { width: min(1150px, calc(100% - 48px)); margin-inline: auto; }
+    a { color: #833619; }
+    .masthead { background: white; border-bottom: 1px solid #dfd9d0; }
+    .masthead .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px; }
+    .home { position: relative; isolation: isolate; color: inherit; text-decoration: none; font-weight: 790; letter-spacing: -.055em; padding: 18px 5px; font-size: 23px; }
+    .home img { position: absolute; inset: 0; margin: auto; width: 90px; height: 56px; z-index: -1; }
+    .home span { paint-order: stroke fill; -webkit-text-stroke: 4px white; }
+    .back { color: inherit; font-size: .88rem; text-decoration: none; }
+    h1,h2,p { margin: 0; }
+    .intro { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 42px; padding: 58px 0 37px; border-bottom: 1px solid #dfd9d0; }
+    h1 { font-size: clamp(3rem, 8vw, 7.4rem); line-height: .93; letter-spacing: -.085em; font-weight: 660; }
+    h1 span { color: #cf5227; }
+    .intro p { max-width: 34ch; color: #514839; padding-bottom: .45rem; line-height: 1.5; }
+    .tools { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 24px 0 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    input,button,textarea { font: inherit; }
+    button, .search input { border: 1px solid #aca395; background: #fffdf9; color: inherit; border-radius: 100px; padding: .46em .83em; font-size: .87rem; }
+    button { cursor: pointer; }
+    [aria-pressed="true"] { background: #282219; border-color: #282219; color: #fff; }
+    .search { display: flex; align-items: center; gap: 9px; font-size: .88rem; }
+    .search input { width: min(56vw, 270px); }
+    .count { margin-bottom: 14px; color: #634d3c; font-size: .86rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; align-items: start; }
+    .card { border: 1px solid #dfd8cb; border-radius: 20px; background: white; overflow: hidden; scroll-margin-top: 1.5rem; }
+    .card iframe { width: 100%; height: 238px; display: block; border: 0; background: #f0ece4; }
+    .card .body { padding: 21px 22px; }
+    .card h2 { font-size: clamp(1.5rem, 3vw, 2.12rem); letter-spacing: -.058em; font-weight: 660; }
+    .card p { color: #514839; font-size: .92rem; margin: 7px 0 12px; line-height: 1.46; }
+    .card .links { display: flex; gap: 8px 15px; flex-wrap: wrap; }
+    .card a { font-size: .85rem; text-underline-offset: 3px; }
+    details { margin-top: 14px; padding-top: 13px; border-top: 1px solid #ece6dc; }
+    summary { cursor: pointer; font-size: .9rem; font-weight: 650; }
+    .source { display: block; width: 100%; height: 165px; resize: vertical; margin: 10px 0; padding: 10px; background: #faf6ee; color: #231c14; font: .78rem/1.5 ui-monospace, monospace; border: 1px solid #d0c3ae; border-radius: 8px; }
+    .commands { display: flex; gap: 7px; flex-wrap: wrap; }
+    .feedback { margin-top: .5rem; color: #514839; font-size: .8rem; min-height: 1.25em; }
+    footer { border-top: 1px solid #dfd9d0; margin-top: 36px; padding: 23px 0 40px; color: #514839; line-height: 1.5; font-size: .9rem; }
+    :focus-visible { outline: 2px solid #a5401c; outline-offset: 3px; }
+    @media (pointer: coarse) {
+      .tools button, .commands button, .search input { min-height: 44px; }
+      .search input { font-size: 16px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 30px); }
+      .intro { grid-template-columns: 1fr; gap: 13px; padding: 33px 0 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .card .body { padding: 17px; }
+    }
+  </style>
+  <script src="ui-components.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="home" href="index.html"><img src="atlas-mark.svg" alt=""><span>Motion Atlas</span></a>
+      <a class="back" href="index.html#gallery">← Motion glossary</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>UI Components<span>.</span></h1>
+      <p>Try an interaction, learn what to call it, and copy the HTML, CSS, and JavaScript behind the demo.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Filter components">
+        <button type="button" data-kind="All" aria-pressed="true">All</button>
+        <button type="button" data-kind="Motion" aria-pressed="false">Motion</button>
+        <button type="button" data-kind="Controls" aria-pressed="false">Controls</button>
+        <button type="button" data-kind="Feedback" aria-pressed="false">Feedback</button>
+      </div>
+      <label class="search">Search <input type="search" id="component-search" placeholder="Try “text scramble”"></label>
+    </div>
+    <p class="count" id="component-count" role="status"></p>
+    <div class="grid" id="component-grid"></div>
+    <noscript><p>Enable JavaScript to use the live demos and code browser.</p></noscript>
+    <footer>Each demo runs as a self-contained HTML file. Reference links go to the original library or pattern documentation, where additional dependencies and license terms may apply.</footer>
+  </main>
+</body>
+</html>
