@@ -19,13 +19,22 @@ const icon = (k) =>
   paths[k] +
   '"/></svg>';
 $$("i").forEach((i) => (i.innerHTML = icon(i.dataset.icon)));
-$("#sun").innerHTML = Array.from(
-  { length: 12 },
-  (_, i) =>
-    '<rect x="17.6" width="4.8" height="21" transform="rotate(' +
-    i * 30 +
-    ' 20 20)"/>',
-).join("");
+const brand = $(".brand");
+const clearBrandOffset = () => {
+  brand.style.removeProperty("--mark-x");
+  brand.style.removeProperty("--mark-y");
+  brand.style.removeProperty("--mark-turn");
+};
+brand.addEventListener("pointermove", (event) => {
+  const { left, top, width, height } = brand.getBoundingClientRect();
+  const x = clamp((event.clientX - left) / width) - 0.5;
+  const y = clamp((event.clientY - top) / height) - 0.5;
+  brand.style.setProperty("--mark-x", x * 23 + "px");
+  brand.style.setProperty("--mark-y", y * 13 + "px");
+  brand.style.setProperty("--mark-turn", x * 13 + "deg");
+});
+brand.addEventListener("pointerleave", clearBrandOffset);
+brand.addEventListener("pointercancel", clearBrandOffset);
 const cards = $("#cards"),
   dialog = $("dialog"),
   query = $("#query"),

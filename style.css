@@ -86,16 +86,47 @@ header {
   height: 84px;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
+  background: white;
 }
 .brand {
-  font-size: 24px;
-  font-weight: 705;
-  letter-spacing: -1.3px;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  width: 194px;
+  height: 76px;
+  font-size: 25px;
+  font-weight: 760;
+  letter-spacing: -1.45px;
+  white-space: nowrap;
 }
-#sun {
-  width: 36px;
-  height: 36px;
-  fill: var(--red);
+.brand-mark {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 50%;
+  width: 122px;
+  height: 70px;
+  object-fit: fill;
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--mark-x, 0px)), var(--mark-y, 0px))
+    rotate(var(--mark-turn, 0deg));
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.brand-name {
+  padding: 1px 4px 3px;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px white;
+}
+.brand:focus-visible {
+  outline: 2px solid #83321e;
+  outline-offset: 0;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    transform: translateX(-50%);
+    transition: none;
+  }
 }
 nav {
   gap: 38px;
@@ -560,11 +591,13 @@ blockquote {
     gap: 16px;
   }
   .brand {
+    width: 146px;
+    height: 57px;
     font-size: 20px;
   }
-  #sun {
-    width: 30px;
-    height: 30px;
+  .brand-mark {
+    width: 100px;
+    height: 54px;
   }
   nav {
     order: 3;
